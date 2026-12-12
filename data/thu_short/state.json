@@ -1,41 +1,6 @@
 {
  "start": "2026-11-04",
- "open": {
-  "open_date": "2026-12-09",
-  "opened_at": "2026-12-10 07:30",
-  "legs": {
-   "IF": {
-    "name": "IF 沪深300 期货",
-    "open": 3974.8,
-    "idx_open": 3995.848,
-    "stop": 4213.3
-   },
-   "IO": {
-    "name": "IO 沪深300平值认沽",
-    "code": "io2612P4000",
-    "ex_code": "IO2612-P-4000",
-    "K": 4000,
-    "expiry": "2026-12-18",
-    "idx_open": 3995.848,
-    "iv_model": 0.2049,
-    "open": 57.6,
-    "src_open": "新浪收盘价",
-    "stop": 28.8
-   },
-   "HO": {
-    "name": "HO 上证50平值认沽",
-    "code": "ho2612P2800",
-    "ex_code": "HO2612-P-2800",
-    "K": 2800,
-    "expiry": "2026-12-18",
-    "idx_open": 2823.692,
-    "iv_model": 0.1318,
-    "open": 18.6,
-    "src_open": "新浪收盘价",
-    "stop": 9.3
-   }
-  }
- },
+ "open": null,
  "trades": [
   {
    "open_date": "2026-11-04",
@@ -319,6 +284,63 @@
      "idx_ret_pct": -0.57,
      "pnl": 1230,
      "ret_pct": 25.6
+    }
+   }
+  },
+  {
+   "open_date": "2026-12-09",
+   "close_date": "2026-12-11",
+   "closed_at": "2026-12-12 09:37",
+   "legs": {
+    "IF": {
+     "name": "IF 沪深300 期货",
+     "open": 3974.8,
+     "idx_open": 3995.848,
+     "stop": 4213.3,
+     "close": 3981.4,
+     "idx_close": 3989.751,
+     "roll_fix": false,
+     "stop_day": null,
+     "pnl": -2155,
+     "ret_pct": -0.17
+    },
+    "IO": {
+     "name": "IO 沪深300平值认沽",
+     "code": "io2612P4000",
+     "ex_code": "IO2612-P-4000",
+     "K": 4000,
+     "expiry": "2026-12-18",
+     "idx_open": 3995.848,
+     "iv_model": 0.2049,
+     "open": 57.6,
+     "src_open": "新浪收盘价",
+     "stop": 28.8,
+     "close": 28.6,
+     "src_close": "止损（12-10 新浪最低价 22.6）",
+     "stop_day": "2026-12-10",
+     "idx_close": 3989.751,
+     "idx_ret_pct": -0.15,
+     "pnl": -2950,
+     "ret_pct": -51.2
+    },
+    "HO": {
+     "name": "HO 上证50平值认沽",
+     "code": "ho2612P2800",
+     "ex_code": "HO2612-P-2800",
+     "K": 2800,
+     "expiry": "2026-12-18",
+     "idx_open": 2823.692,
+     "iv_model": 0.1318,
+     "open": 18.6,
+     "src_open": "新浪收盘价",
+     "stop": 9.3,
+     "close": 9.1,
+     "src_close": "止损（12-10 新浪最低价 8.2）",
+     "stop_day": "2026-12-10",
+     "idx_close": 2799.539,
+     "idx_ret_pct": -0.86,
+     "pnl": -1000,
+     "ret_pct": -53.8
     }
    }
   }
