@@ -223,7 +223,7 @@ NAV_GROUPS = [
         # 台账 003：ETF 私密面板在 Netlify（需密码），这里只放入口链接，不放任何数据
         (ETF_PANEL_URL, "ETF资金面板🔒", "etfpanel")]),
     ("strategies.html", "策略验证", "strategies", [
-        ("strategies.html", "策略总览", "strategies"), ("stats.html", "历史战绩", "stats"), ("erqu.html", "二区实盘", "erqu"),
+        ("strategies.html", "策略总览", "strategies"), ("stats.html", "历史战绩", "stats"), ("ledger.html", "信号记账", "ledger"), ("erqu.html", "二区实盘", "erqu"),
         ("cta.html", "趋势回测", "cta"), ("oversold.html", "跌够久实盘", "oversold"), ("thushort.html", "周四做空", "thushort")]),
     ("briefs.html", "研究简报", "briefs", [
         ("briefs.html", "AI研究简报", "briefs"), ("archive.html", "量化日报", "archive"), ("method.html", "方法说明", "method")]),
@@ -1111,6 +1111,12 @@ def main():
     (out / "method.html").write_text(layout(f"方法说明 · {SITE_TITLE}", method_body(), "method"), encoding="utf-8")
     (out / "erqu.html").write_text(layout(f"二区实盘 · {SITE_TITLE}", erqu_body(), "erqu"), encoding="utf-8")
     (out / "cta.html").write_text(layout(f"趋势回测 · {SITE_TITLE}", cta_body(), "cta"), encoding="utf-8")
+    try:  # 信号事后记账（scanner/ledger_page.py + signal_ledger.py），出错不影响其他页面
+        import ledger_page
+        (out / "ledger.html").write_text(layout(f"信号记账 · {SITE_TITLE}", ledger_page.build(out), "ledger"), encoding="utf-8")
+    except Exception as e:
+        print(f"[WARN] ledger.html 生成失败：{e}")
+        failed.append("ledger.html")
     try:
         import thu_short_page
         (out / "thushort.html").write_text(layout(f"周四做空实盘 · {SITE_TITLE}", thu_short_page.body(), "thushort"), encoding="utf-8")

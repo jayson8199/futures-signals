@@ -225,6 +225,7 @@ def research_body():
 def strategies_body():
     return f"""<style>{CSS}</style><div class='hd'><div><h1>策略验证</h1><div class='sub'>历史回测与纸面实盘记录；规则与参数按各页说明，未在本次改版中改动</div></div></div>
 {_hub([("stats.html", "历史战绩", "八种形态与 MACD 信号的历史胜率统计"),
+       ("ledger.html", "信号记账", "每条信号发布后 1/5/20 日自动算账，和随便做比哪类真的有效"),
        ("erqu.html", "二区实盘", "二区定律纸面记录"),
        ("cta.html", "趋势回测", "趋势跟踪回测结果"),
        ("oversold.html", "跌够久实盘", "跌够久纸面实盘（参数 2026-10-17 封存）"),
