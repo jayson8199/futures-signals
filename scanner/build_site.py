@@ -223,7 +223,7 @@ NAV_GROUPS = [
         # 台账 003：ETF 私密面板在 Netlify（需密码），这里只放入口链接，不放任何数据
         (ETF_PANEL_URL, "ETF资金面板🔒", "etfpanel")]),
     ("strategies.html", "策略验证", "strategies", [
-        ("strategies.html", "策略总览", "strategies"), ("stats.html", "历史战绩", "stats"), ("ledger.html", "信号记账", "ledger"), ("erqu.html", "二区实盘", "erqu"),
+        ("strategies.html", "策略总览", "strategies"), ("stats.html", "历史战绩", "stats"), ("ledger.html", "信号记账", "ledger"), ("research_ledger.html", "研报记账", "rledger"), ("erqu.html", "二区实盘", "erqu"),
         ("cta.html", "趋势回测", "cta"), ("oversold.html", "跌够久实盘", "oversold"), ("thushort.html", "周四做空", "thushort")]),
     ("briefs.html", "研究简报", "briefs", [
         ("briefs.html", "AI研究简报", "briefs"), ("archive.html", "量化日报", "archive"), ("method.html", "方法说明", "method")]),
@@ -1117,6 +1117,12 @@ def main():
     except Exception as e:
         print(f"[WARN] ledger.html 生成失败：{e}")
         failed.append("ledger.html")
+    try:  # 研报记账（scanner/research_page.py + research_ledger.py）
+        import research_page
+        (out / "research_ledger.html").write_text(layout(f"研报记账 · {SITE_TITLE}", research_page.build(out), "rledger"), encoding="utf-8")
+    except Exception as e:
+        print(f"[WARN] research_ledger.html 生成失败：{e}")
+        failed.append("research_ledger.html")
     try:
         import thu_short_page
         (out / "thushort.html").write_text(layout(f"周四做空实盘 · {SITE_TITLE}", thu_short_page.body(), "thushort"), encoding="utf-8")
