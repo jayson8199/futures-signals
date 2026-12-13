@@ -1,0 +1,33 @@
+name: 研报采集（研报记账）
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [feat/research-ledger]
+    paths: ["scanner/research_collect.py", ".github/workflows/research-collect.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: research-collect
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install requests
+      - run: python scanner/research_collect.py || echo "::warning::全部来源都没采到"
+      - name: 提交
+        run: |
+          git config user.name "futures-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/research/
+          git commit -m "data: 研报采集原始数据" || echo "无变化"
+          git pull --rebase origin "${GITHUB_REF_NAME}" || true
+          git push origin "HEAD:${GITHUB_REF_NAME}"
