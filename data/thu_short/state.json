@@ -1,6 +1,41 @@
 {
  "start": "2026-11-04",
- "open": null,
+ "open": {
+  "open_date": "2026-12-23",
+  "opened_at": "2026-12-23 19:27",
+  "legs": {
+   "IF": {
+    "name": "IF 沪深300 期货",
+    "open": 3855.6,
+    "idx_open": 3929.449,
+    "stop": 4086.9
+   },
+   "IO": {
+    "name": "IO 沪深300平值认沽",
+    "code": "io2701P3950",
+    "ex_code": "IO2701-P-3950",
+    "K": 3950,
+    "expiry": "2027-01-15",
+    "idx_open": 3929.449,
+    "iv_model": 0.201,
+    "open": 83.0,
+    "src_open": "新浪收盘价",
+    "stop": 41.5
+   },
+   "HO": {
+    "name": "HO 上证50平值认沽",
+    "code": "ho2701P2750",
+    "ex_code": "HO2701-P-2750",
+    "K": 2750,
+    "expiry": "2027-01-15",
+    "idx_open": 2764.633,
+    "iv_model": 0.1335,
+    "open": 31.0,
+    "src_open": "新浪收盘价",
+    "stop": 15.5
+   }
+  }
+ },
  "trades": [
   {
    "open_date": "2026-11-04",
